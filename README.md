@@ -1,6 +1,8 @@
 # Unity-Saver
 ![npm](https://img.shields.io/npm/v/extensions.unity.saver) [![openupm](https://img.shields.io/npm/v/extensions.unity.saver?label=openupm&registry_uri=https://package.openupm.com)](https://openupm.com/packages/extensions.unity.saver/) ![License](https://img.shields.io/github/license/IvanMurzak/Unity-Saver) [![Stand With Ukraine](https://raw.githubusercontent.com/vshymanskyy/StandWithUkraine/main/badges/StandWithUkraine.svg)](https://stand-with-ukraine.pp.ua)
 
+Multiplatform encrypted database for Unity. Can be integrated in MonoBehaviour, ScriptableObject or be used such as simple C# class instance.
+
 Encrypted local data storage in Unity runtime on any platform. Thread safe, Unity-Saver uses a dedicated non-main thread for Read/Write operations with files.
 Data can be stored in different locations:
 - :white_check_mark: Persistent - Regular Unity PersistantDataStorage location
@@ -18,26 +20,39 @@ Data can be stored in different locations:
 
 ![Unity Saver Settings](https://imgur.com/0RQeUQg.gif)
 
-# How to install - Option 1 (RECOMMENDED)
-- Install [ODIN Inspector](https://odininspector.com/)
-- [Install OpenUPM-CLI](https://github.com/openupm/openupm-cli#installation)
-- Open a command line in Unity project folder
-- `openupm add extensions.unity.saver`
+# Installation
 
-# How to install - Option 2
-- Install [ODIN Inspector](https://odininspector.com/)
-- Add this code to <code>/Packages/manifest.json</code>
+### Option 1 - Installer
+
+- **[⬇️ Download Installer](https://github.com/IvanMurzak/Unity-Saver/releases/download/1.0.9/Unity-Saver-Installer.unitypackage)**
+- **📂 Import installer into Unity project**
+  > - You may use double click on the file - Unity will open it
+  > - OR: You may open Unity Editor first, then click on `Assets/Import Package/Custom Package`, then choose the file
+
+### Option 2 - OpenUPM-CLI
+
+- [⬇️ Install OpenUPM-CLI](https://github.com/openupm/openupm-cli#installation)
+- 📟 Open command line in Unity project folder
+
+```bash
+openupm add extensions.unity.saver
+```
+
+### Option 3 - Manual (manifest.json)
+
+- Add this code to `/Packages/manifest.json`
+
 ```json
 {
   "dependencies": {
-    "extensions.unity.saver": "1.0.9",
+    "extensions.unity.saver": "1.0.9"
   },
   "scopedRegistries": [
     {
       "name": "package.openupm.com",
       "url": "https://package.openupm.com",
       "scopes": [
-        "extensions.unity.saver",
+        "extensions.unity",
         "com.cysharp",
         "com.neuecc"
       ]
